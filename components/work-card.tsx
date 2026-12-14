@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { work } from "@/lib/site";
 
 type WorkItem = (typeof work)[number];
@@ -8,13 +7,36 @@ export function WorkCard({ item, index = 0 }: { item: WorkItem; index?: number }
     <article className={`work-card work-card--${item.type}`}>
       <div className="work-card__visual">
         <span className="work-card__number">0{index + 1}</span>
-        <div className="work-card__mockup"><span>{item.client}</span><i /></div>
+        <div className="work-card__mockup">
+          <div className="preview-browser">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="preview-content">
+            <span className="preview-brand">{item.client}</span>
+            <span className="preview-kicker">{item.category.split(" · ")[0]}</span>
+            <strong>{item.title}</strong>
+            <span className="preview-action">Explore <b>↗</b></span>
+          </div>
+          <div className="preview-art" aria-hidden="true">
+            <span />
+            <i />
+          </div>
+        </div>
       </div>
       <div className="work-card__copy">
         <p className="eyebrow">{item.category}</p>
         <h3>{item.title}</h3>
         <p>{item.description}</p>
-        <Link href={`/work#${item.slug}`} className="text-link">View project <span>↗</span></Link>
+        <a
+          href={item.url}
+          className="text-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View project <span>↗</span>
+        </a>
       </div>
     </article>
   );
